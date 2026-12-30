@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction Guided Image-Goal Navigation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081F42;color:#f6f8fa;font:14px/1.5 "Segoe UI",Arial,sans-serif}main{width:92.5%;max-width:1900px;margin:auto;padding:clamp(32px,4vw,80px) 0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.16;letter-spacing:-.035em}h1{font-size:clamp(36px,4.2vw,79px);margin:0 0 48px;text-wrap:balance}h2{font-family:"Times New Roman",Times,serif;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;}h2{font-size:clamp(26px,2.08vw,42px);margin:0 0 32px}.group+.group{margin-top:66px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 2.1vw}figure{margin:0;min-width:0}video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#061936;border:1px solid #41669a;border-radius:5px}figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:17px;align-items:baseline}figcaption span{overflow-wrap:anywhere}a{font-size:13px;color:#abe1ff;text-decoration:none;white-space:nowrap}a:hover{text-decoration:underline}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:30px}h1{margin-bottom:32px}h2{margin-bottom:20px}.group+.group{margin-top:44px}figcaption{margin-top:10px;font-size:13px}}
+</style>
+</head><body><main>
+<h1>Direction Guided Image-Goal Navigation</h1>
+<section class="group"><h2>Zero-shot transfer to Unitree G1</h2><div class="grid">
+<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 01" src="g1-1.mp4"></video><figcaption><span>Real-world demonstration 01</span><a href="g1-1.mp4" download="g1-1.mp4">Download ↗</a></figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 02" src="g1-2.mp4"></video><figcaption><span>Real-world demonstration 02</span><a href="g1-2.mp4" download="g1-2.mp4">Download ↗</a></figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 03" src="g1-3.mp4"></video><figcaption><span>Real-world demonstration 03</span><a href="g1-3.mp4" download="g1-3.mp4">Download ↗</a></figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 04" src="g1-4.mp4"></video><figcaption><span>Real-world demonstration 04</span><a href="g1-4.mp4" download="g1-4.mp4">Download ↗</a></figcaption></figure>
+</div></section>
+<section class="group"><h2>Zero-shot transfer to DeepRobotics Lite3</h2><div class="grid">
+<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 01" src="lite3-1.mp4"></video><figcaption><span>Real-world demonstration 01</span><a href="lite3-1.mp4" download="lite3-1.mp4">Download ↗</a></figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 02" src="lite3-2.mp4"></video><figcaption><span>Real-world demonstration 02</span><a href="lite3-2.mp4" download="lite3-2.mp4">Download ↗</a></figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 03" src="lite3-3.mp4"></video><figcaption><span>Real-world demonstration 03</span><a href="lite3-3.mp4" download="lite3-3.mp4">Download ↗</a></figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 04" src="lite3-4.mp4"></video><figcaption><span>Real-world demonstration 04</span><a href="lite3-4.mp4" download="lite3-4.mp4">Download ↗</a></figcaption></figure>
+</div></section>
+</main>
+<script>
+const videos=document.querySelectorAll('video');
+videos.forEach(v=>{
+v.onplay=()=>videos.forEach(other=>{if(other!==v)other.pause()});
+v.onerror=()=>{v.nextElementSibling.firstElementChild.textContent=v.getAttribute('src')+' · 请检查视频与网页是否在同一文件夹，文件名是否一致'};
+});
+</script></body></html>
