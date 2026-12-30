@@ -2,28 +2,94 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Direction Guided Image-Goal Navigation</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#081F42;color:#f6f8fa;font:14px/1.5 "Segoe UI",Arial,sans-serif}main{width:92.5%;max-width:1900px;margin:auto;padding:clamp(32px,4vw,80px) 0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.16;letter-spacing:-.035em}h1{font-size:clamp(36px,4.2vw,79px);margin:0 0 48px;text-wrap:balance}h2{font-family:"Times New Roman",Times,serif;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;}h2{font-size:clamp(26px,2.08vw,42px);margin:0 0 32px}.group+.group{margin-top:66px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 2.1vw}figure{margin:0;min-width:0}video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#061936;border:1px solid #41669a;border-radius:5px}figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:17px;align-items:baseline}figcaption span{overflow-wrap:anywhere}a{font-size:13px;color:#abe1ff;text-decoration:none;white-space:nowrap}a:hover{text-decoration:underline}
+*{box-sizing:border-box}body{margin:0;background:#081F42;color:#f6f8fa;font:14px/1.5 "Segoe UI",Arial,sans-serif}main{width:92.5%;max-width:1900px;margin:auto;padding:clamp(32px,4vw,80px) 0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.16;letter-spacing:-.035em}h1{font-size:clamp(36px,4.2vw,79px);margin:0 0 48px;text-wrap:balance}h2{font-family:"Times New Roman",Times,serif;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;}h2{font-size:clamp(26px,2.08vw,42px);margin:0 0 32px}.group+.group{margin-top:66px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 2.1vw}figure{margin:0;min-width:0}video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#061936;border:1px solid #41669a;border-radius:5px}figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:17px;align-items:baseline}figcaption span{overflow-wrap:anywhere}a{font-size:13px;color:#abe1ff;text-decoration:none;white-space:nowrap}a:hover{text-decoration:underline}aside{margin-top:60px;border-top:1px solid #41669a;padding-top:28px}button,input,select{background:#18467f;border:1px solid #638aba;border-radius:5px;color:white;font:inherit;padding:9px 14px;min-width:0}button{cursor:pointer}button:hover{background:#245895}#edits{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:18px 0}#edits label{grid-column:1/-1;overflow-wrap:anywhere;color:#b9c6d9}#edits label input{width:100%}#note{color:#acd9ff}
 @media(max-width:680px){.grid{grid-template-columns:1fr;gap:30px}h1{margin-bottom:32px}h2{margin-bottom:20px}.group+.group{margin-top:44px}figcaption{margin-top:10px;font-size:13px}}
 </style>
 </head><body><main>
 <h1>Direction Guided Image-Goal Navigation</h1>
-<section class="group"><h2>Zero-shot transfer to Unitree G1</h2><div class="grid">
-<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 01" src="g1-1.mp4"></video><figcaption><span>Real-world demonstration 01</span><a href="g1-1.mp4" download="g1-1.mp4">Download ↗</a></figcaption></figure>
-<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 02" src="g1-2.mp4"></video><figcaption><span>Real-world demonstration 02</span><a href="g1-2.mp4" download="g1-2.mp4">Download ↗</a></figcaption></figure>
-<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 03" src="g1-3.mp4"></video><figcaption><span>Real-world demonstration 03</span><a href="g1-3.mp4" download="g1-3.mp4">Download ↗</a></figcaption></figure>
-<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 04" src="g1-4.mp4"></video><figcaption><span>Real-world demonstration 04</span><a href="g1-4.mp4" download="g1-4.mp4">Download ↗</a></figcaption></figure>
-</div></section>
-<section class="group"><h2>Zero-shot transfer to DeepRobotics Lite3</h2><div class="grid">
-<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 01" src="lite3-1.mp4"></video><figcaption><span>Real-world demonstration 01</span><a href="lite3-1.mp4" download="lite3-1.mp4">Download ↗</a></figcaption></figure>
-<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 02" src="lite3-2.mp4"></video><figcaption><span>Real-world demonstration 02</span><a href="lite3-2.mp4" download="lite3-2.mp4">Download ↗</a></figcaption></figure>
-<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 03" src="lite3-3.mp4"></video><figcaption><span>Real-world demonstration 03</span><a href="lite3-3.mp4" download="lite3-3.mp4">Download ↗</a></figcaption></figure>
-<figure><video controls muted playsinline preload="metadata" aria-label="Real-world demonstration 04" src="lite3-4.mp4"></video><figcaption><span>Real-world demonstration 04</span><a href="lite3-4.mp4" download="lite3-4.mp4">Download ↗</a></figcaption></figure>
-</div></section>
+<div id="groups"></div>
+<aside hidden id="editor" lang="zh-CN"><button id="pick">选择本地视频</button><input id="files" type="file" multiple accept="video/*" hidden>
+<p id="note">当前封面为 AI 示意图。点击任一封面或选择本地视频，可一次导入 8 段实机录像。导入后可播放和下载。</p>
+<div id="edits"></div><button hidden id="offline">导出离线单文件（含视频）</button> <button hidden id="save">导出 GitHub 网页（不含视频）</button></aside>
 </main>
+<script id="data" type="application/json">{"names":["Zero-shot transfer to Unitree G1","Zero-shot transfer to DeepRobotics Lite3"],"items":[{"file":"g1-1.mp4","group":0,"title":""},{"file":"g1-2.mp4","group":0,"title":""},{"file":"g1-3.mp4","group":0,"title":""},{"file":"g1-4.mp4","group":0,"title":""},{"file":"lite3-1.mp4","group":1,"title":""},{"file":"lite3-2.mp4","group":1,"title":""},{"file":"lite3-3.mp4","group":1,"title":""},{"file":"lite3-4.mp4","group":1,"title":""}]}</script>
 <script>
-const videos=document.querySelectorAll('video');
-videos.forEach(v=>{
-v.onplay=()=>videos.forEach(other=>{if(other!==v)other.pause()});
-v.onerror=()=>{v.nextElementSibling.firstElementChild.textContent=v.getAttribute('src')+' · 请检查视频与网页是否在同一文件夹，文件名是否一致'};
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const template=$("data").textContent==="null"?document.documentElement.outerHTML.replace(/<style id="sample">.*?<\/style>/,''):'';
+const data=JSON.parse($('data').textContent);
+let names=data?.names||['Zero-shot transfer to Unitree G1','Zero-shot transfer to DeepRobotics Lite3'],items=data?.items||Array.from({length:8},(_,i)=>({group:i<4?0:1})),ready=!!data;
+if(data)items.forEach((x,i)=>{
+const el=$('media'+i);if(!el)return;
+const str=el.textContent,parts=[];
+for(let p=0;p<str.length;p+=1048576)parts.push(Uint8Array.from(atob(str.slice(p,p+1048576)),c=>c.charCodeAt(0)));
+x.url=URL.createObjectURL(new Blob(parts,{type:x.mime||'video/mp4'}));el.remove()
 });
+let duplicates=false;
+function render(){
+$('groups').replaceChildren();
+names.forEach((name,k)=>{
+const rows=items.map((x,i)=>({x,i})).filter(o=>o.x.group===k);
+if(!rows.length)return;
+const section=document.createElement('section');section.className='group';
+const h=document.createElement('h2');h.textContent=name;h.hidden=!name;h.id='heading'+k;
+const grid=document.createElement('div');grid.className='grid';section.append(h,grid);$('groups').append(section);
+rows.forEach(({x,i},j)=>{
+let fig=document.createElement('figure'),v=document.createElement('video'),cap=document.createElement('figcaption'),title=document.createElement('span'),a=document.createElement('a');
+title.textContent=x.title||'Real-world demonstration '+pad(j+1);title.id='caption'+i;
+v.controls=true;v.playsInline=true;v.muted=true;v.preload='metadata';v.setAttribute('aria-label',title.textContent);
+a.textContent='Download ↗';
+if(ready){
+const src=x.url||encodeURIComponent(x.file);v.src=src;a.href=src;a.download=x.file;
+v.onplay=()=>document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()});
+v.onerror=()=>{title.textContent=x.file+(x.url?' · 无法解码或读取视频':' · 请检查视频与网页是否在同一文件夹，文件名是否一致')};
+}else{
+v.style.background='var(--sheet) '+[0.2,33.4,66.6,99.8][i%4]+'% '+(i<4?94:60)+'% / 405% auto';
+v.style.pointerEvents='none';fig.style.cursor='pointer';fig.onclick=()=>$('files').click();a.title='导入视频后可下载';a.style.opacity='.65'
+}
+cap.append(title,a);fig.append(v,cap);grid.append(fig)
+})
+})
+}
+$('editor').hidden=!!data;
+$('pick').onclick=()=>$('files').click();
+$('files').onchange=e=>{
+const files=Array.from(e.target.files);if(!files.length)return;
+duplicates=new Set(files.map(f=>f.name.toLowerCase())).size!==files.length;
+items.forEach(x=>{if(x.url)URL.revokeObjectURL(x.url)});
+items=files.map((f,i)=>({file:f.name,raw:f,mime:f.type,url:URL.createObjectURL(f),title:'',group:/lite[ _-]*3|deep[ _-]*robotics|狗|dog|quadruped/i.test(f.name)?1:/机器人|g[ _-]*1|humanoid/i.test(f.name)?0:i<4?0:1}));
+ready=true;render();$('edits').replaceChildren();
+$('note').textContent='已导入 '+items.length+' 段。请核对分组及机器人型号，标题可修改或留空。刷新会清空预览。离线单文件含视频，GitHub 版需把原视频放在网页旁。'+(duplicates?' 检测到同名文件，仅可导出离线版。':'');$('save').disabled=duplicates;$('offline').hidden=false;
+names.forEach((name,k)=>{
+let label=document.createElement('label'),a=document.createElement('input');label.textContent='第 '+(k+1)+' 组标题';a.value=name;a.oninput=()=>{names[k]=a.value;let h=$('heading'+k);if(h){h.textContent=a.value;h.hidden=!a.value}};label.append(a);$('edits').append(label)
+});
+items.forEach((x,i)=>{
+let label=document.createElement('label'),a=document.createElement('input'),s=document.createElement('select');label.textContent=pad(i+1)+' · '+x.file;a.placeholder='自动编号';s.add(new Option('第 1 组',0));s.add(new Option('第 2 组',1));s.value=x.group;
+a.oninput=()=>{x.title=a.value;$('caption'+i).textContent=x.title||'Real-world demonstration '+pad(items.slice(0,i+1).filter(t=>t.group===x.group).length)};
+s.onchange=()=>{x.group=+s.value;render()};$('edits').append(label,a,s)
+});$('save').hidden=false;$('editor').scrollIntoView()
+};
+$('save').onclick=()=>exportPage(false);
+$('offline').onclick=()=>exportPage(true);
+async function exportPage(embed){
+const parts=[];
+if(embed){
+const btn=$('offline');btn.disabled=true;
+try{
+for(const [i,x] of items.entries()){
+btn.textContent='正在打包 '+(i+1)+' / '+items.length;
+parts.push('<script type="application/octet-stream" id="media'+i+'">');
+for(let p=0;p<x.raw.size;p+=3145728){
+const chunk=x.raw.slice(p,p+3145728);
+parts.push(await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=reject;r.readAsDataURL(chunk)}))
+}
+parts.push('<\/script>')
+}
+}catch(e){$('note').textContent='无法打包，请确认原文件仍可读取。';return}
+finally{btn.disabled=false;btn.textContent='导出离线单文件（含视频）'}
+}
+const content=JSON.stringify({names,items:items.map(({file,group,title,mime})=>({file,group,title,mime}))}).replace(/</g,'\\u003c');
+const html='<!doctype html>'+template.replace(/(<script id="data"[^>]*>).*?(<\/script>)/,(_,a,b)=>a+content+b);
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html.slice(0,html.indexOf('<script id="data"')),...parts,html.slice(html.indexOf('<script id="data"'))],{type:'text/html;charset=utf-8'}));a.download=embed?'navigation-offline.html':'index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+render()
 </script></body></html>
